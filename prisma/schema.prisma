@@ -1,18 +1,68 @@
-generator client { provider = "prisma-client-js" }
-datasource db { provider = "postgresql"; url = env("DATABASE_URL") }
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
 
 // All money is stored as INTEGER poisha (1 BDT = 100 poisha). Never floats.
 
-enum Role { CUSTOMER STAFF ADMIN }
-enum UserStatus { ACTIVE SUSPENDED }
-enum ProductStatus { DRAFT PUBLISHED ARCHIVED }
-enum OrderStatus { PENDING CONFIRMED PROCESSING SHIPPED DELIVERED CANCELLED }
-enum PaymentStatus { PENDING PROCESSING PAID FAILED CANCELLED REFUNDED }
-enum PaymentMethod { COD BKASH NAGAD SSLCOMMERZ }
-enum DiscountType { FIXED PERCENT }
-enum ReviewStatus { PENDING APPROVED REJECTED }
-enum ReservationStatus { RESERVED COMMITTED RELEASED }
-enum OutboxStatus { PENDING SENT FAILED }
+enum Role {
+  CUSTOMER
+  STAFF
+  ADMIN
+}
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+}
+enum ProductStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+enum PaymentStatus {
+  PENDING
+  PROCESSING
+  PAID
+  FAILED
+  CANCELLED
+  REFUNDED
+}
+enum PaymentMethod {
+  COD
+  BKASH
+  NAGAD
+  SSLCOMMERZ
+}
+enum DiscountType {
+  FIXED
+  PERCENT
+}
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+enum ReservationStatus {
+  RESERVED
+  COMMITTED
+  RELEASED
+}
+enum OutboxStatus {
+  PENDING
+  SENT
+  FAILED
+}
 
 model User {
   id            String     @id @default(cuid())
@@ -461,3 +511,4 @@ model AdminActivityLog {
   @@index([entity, entityId])
   @@index([createdAt])
 }
+
